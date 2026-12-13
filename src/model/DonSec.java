@@ -3,7 +3,7 @@ import java.time.LocalDate;
 
 //les produits avec une date limite de consommation ( pates , riz ...)
 // niveau 2 de l heritage
-public class DonSec {
+public class DonSec extends Don{
     private static final long serialVersionUID = 1L;
     private LocalDate dateLimite;  // date limite de consommation de produit
 

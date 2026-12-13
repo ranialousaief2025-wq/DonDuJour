@@ -11,14 +11,14 @@ public class Collecte {
     public Collecte(int id, Beneficiaire beneficiaire, Don don) {
         this.id = id;
         this.dateReservation = LocalDateTime.now();
-        this.statut = StatutCollecte.PLANIFIEE; // Statut initial décrit dans le diagramme de séquence
+        this.statut = StatutCollecte.planifiee; // Statut initial décrit dans le diagramme de séquence
         this.beneficiaire = beneficiaire;
         this.don = don;
     }
 
     // Quand le bénéficiaire vient récupérer le don
     public void confirmer() {
-        this.statut = StatutCollecte.TERMINEE;
+        this.statut = StatutCollecte.terminee;
         if (this.don != null) {
             this.don.setStatut(StatutDon.COLLECTE);
         }
@@ -26,7 +26,7 @@ public class Collecte {
 
     // Quand le bénéficiaire annule sa réservation
     public void annuler() {
-        this.statut = StatutCollecte.ANNULEE;
+        this.statut = StatutCollecte.annulee;
         if (this.don != null) {
             this.don.setStatut(StatutDon.DISPONIBLE); // Le don redevient disponible pour d'autres
         }

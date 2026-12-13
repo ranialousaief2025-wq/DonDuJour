@@ -17,11 +17,11 @@ public class Beneficiaire extends Utilisateur implements Notifiable{
         if (f == null) return false;
 
         switch (this.type) {
-            case ASSOCIATION:
+            case association:
                 return f == Filiere.PERSONNES;
-            case ELEVEUR:
+            case eleveur:
                 return f == Filiere.ANIMAUX;
-            case COMPOSTEUR:
+            case composteur:
                 return f == Filiere.COMPOST;
             default:
                 return false;
