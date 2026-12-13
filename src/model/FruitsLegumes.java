@@ -1,7 +1,7 @@
 package model;
 import java.time.LocalDateTime;
 // classe fille de la classe mere donperissable pour les fruits et les legumes
-public class FruitsLegumes {
+public class FruitsLegumes extends DonPerissable {
     private static final long serialVersionUID = 1L;
 
     private EtatProduit etat; // letat actuel du produit (BON ; ABIME ; MOISI)
