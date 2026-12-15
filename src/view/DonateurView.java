@@ -146,11 +146,12 @@ public class DonateurView {
                         "-fx-text-fill: #666666;"
         );
 
+        var mesDons = Contexte.dons.getDonsParDonateur(Contexte.donateur());
         HBox statistiques = new HBox(
                 15,
-                carte("Mes dons", "0"),
-                carte("Disponibles", "0"),
-                carte("Collectés", "0")
+                carte("Mes dons", String.valueOf(mesDons.size())),
+                carte("Disponibles", String.valueOf(mesDons.stream().filter(model.Don::estDisponible).count())),
+                carte("Collectés", String.valueOf(mesDons.stream().filter(d -> d.getStatut() == model.StatutDon.COLLECTE).count()))
         );
 
         Button nouveauDon = new Button(
@@ -183,6 +184,7 @@ public class DonateurView {
         );
 
         VBox liste = new VBox(vide);
+        if (!mesDons.isEmpty()) { liste.getChildren().clear(); mesDons.stream().skip(Math.max(0, mesDons.size()-5)).forEach(d -> liste.getChildren().add(new Label(d.toString()))); }
 
         liste.setAlignment(Pos.CENTER);
         liste.setPadding(new Insets(40));

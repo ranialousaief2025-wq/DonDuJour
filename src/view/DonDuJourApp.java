@@ -19,6 +19,7 @@ public class DonDuJourApp extends Application {
     }
 
     public void afficherConnexion() {
+        Contexte.auth.deconnecter();
 
         ConnexionView connexion = new ConnexionView(this);
 
@@ -42,6 +43,13 @@ public class DonDuJourApp extends Application {
         stage.setTitle("DonDuJour - Inscription");
         stage.setScene(scene);
         stage.show();
+    }
+
+    public void afficherUtilisateur() {
+        model.Utilisateur u = Contexte.auth.getUtilisateurConnecte();
+        if (u instanceof model.Donateur) afficherDonateur();
+        else if (u instanceof model.Beneficiaire) afficherBeneficiaire();
+        else if (u instanceof model.Administrateur) afficherAdministrateur();
     }
 
     public void afficherDonateur() {

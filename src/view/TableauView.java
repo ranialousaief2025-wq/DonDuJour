@@ -13,6 +13,8 @@ public class TableauView {
     private final String messageVide;
     private final String[] colonnes;
 
+    private final TableView<String[]> tableau = new TableView<>();
+
     public TableauView(String titre,
                        String description,
                        String messageVide,
@@ -22,6 +24,10 @@ public class TableauView {
         this.description = description;
         this.messageVide = messageVide;
         this.colonnes = colonnes;
+    }
+
+    public TableView<String[]> getTableau() {
+        return tableau;
     }
 
     public VBox getView() {
@@ -42,7 +48,7 @@ public class TableauView {
                         "-fx-text-fill: #666666;"
         );
 
-        TableView<String[]> tableau = new TableView<>();
+        tableau.getColumns().clear();
 
         for (int i = 0; i < colonnes.length; i++) {
 
@@ -80,7 +86,7 @@ public class TableauView {
 
         carte.setStyle(
                 "-fx-background-color: white;" +
-                        "-fx-background-radius: 12;"
+                        "-fx-background-radius: 12px;"
         );
 
         VBox contenu = new VBox(
@@ -92,4 +98,3 @@ public class TableauView {
         return contenu;
     }
 }
-

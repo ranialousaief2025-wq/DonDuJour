@@ -210,11 +210,20 @@ public class PublierDonView {
                 return;
             }
 
-            message.setStyle("-fx-text-fill: #2E7D32;");
-            message.setText(
-                    "Formulaire valide. Service de publication "
-                            + "non encore intégré."
-            );
+            try {
+                model.Donateur d = Contexte.donateur();
+                int id = Contexte.donId++;
+                model.Don don = switch(categorie) {
+                    case "Pain" -> new model.Pain(id, categorie, poids, d, LocalDateTime.of(dateProduction.getValue(), LocalTime.parse(heureProduction.getText().trim())), moisi.isSelected());
+                    case "Plat préparé" -> new model.PlatPrepare(id, categorie, poids, d, LocalDateTime.of(dateProduction.getValue(), LocalTime.parse(heureProduction.getText().trim())), conserveFroid.isSelected());
+                    case "Fruits et légumes" -> new model.FruitsLegumes(id, categorie, poids, d, LocalDateTime.now(), switch(etat.getValue()) { case "Bon état" -> model.EtatProduit.BON; case "Abîmé" -> model.EtatProduit.ABIME; default -> model.EtatProduit.MOISI; });
+                    default -> new model.DonSec(id, categorie, poids, d, dateExpiration.getValue());
+                };
+                Contexte.dons.publierDon(d, don);
+                message.setStyle("-fx-text-fill: #2E7D32;");
+                message.setText("Don publié avec succès. Filière : " + don.determinerFiliere());
+                quantite.clear();
+            } catch(Exception ex) { message.setText(ex.getMessage()); }
         });
 
         Button annuler = new Button("Annuler");

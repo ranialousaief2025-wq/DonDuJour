@@ -61,32 +61,11 @@ public class ConnexionView {
                         "Veuillez remplir tous les champs."
                 );
 
-            } else if (
-                    adresseEmail.equalsIgnoreCase("admin@demo.test")
-                            && mdp.equals("admin123")
-            ) {
-
-                app.afficherAdministrateur();
-
-            } else if (
-                    adresseEmail.equalsIgnoreCase("beneficiaire@demo.test")
-                            && mdp.equals("demo123")
-            ) {
-
-                app.afficherBeneficiaire();
-
-            } else if (
-                    adresseEmail.equalsIgnoreCase("donateur@demo.test")
-                            && mdp.equals("demo123")
-            ) {
-
-                app.afficherDonateur();
-
             } else {
-
-                message.setText(
-                        "Identifiants de démonstration incorrects."
-                );
+                try {
+                    Contexte.auth.connecter(adresseEmail, mdp);
+                    app.afficherUtilisateur();
+                } catch (Exception ex) { message.setText(ex.getMessage()); }
             }
         });
 

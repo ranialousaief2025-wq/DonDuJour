@@ -146,16 +146,23 @@ public class InscriptionView {
 
             } else {
 
-                // Navigation temporaire sans les services
-
-                if (donateur.isSelected()) {
-
-                    app.afficherDonateur();
-
-                } else {
-
-                    app.afficherBeneficiaire();
-                }
+                try {
+                    model.Utilisateur u;
+                    int id = Contexte.utilisateurId++;
+                    if (donateur.isSelected()) {
+                        u = new model.Donateur(id, nom.getText().trim(), email.getText().trim(), motDePasse.getText(), adresse.getText().trim());
+                    } else {
+                        model.TypeBeneficiaire t = switch(typeBeneficiaire.getValue()) {
+                            case "Association" -> model.TypeBeneficiaire.association;
+                            case "Éleveur" -> model.TypeBeneficiaire.eleveur;
+                            default -> model.TypeBeneficiaire.composteur;
+                        };
+                        u = new model.Beneficiaire(id, nom.getText().trim(), email.getText().trim(), motDePasse.getText(), t);
+                    }
+                    Contexte.auth.inscrire(u);
+                    Contexte.auth.connecter(u.getEmail(), motDePasse.getText());
+                    app.afficherUtilisateur();
+                } catch(Exception ex) { message.setText(ex.getMessage()); }
             }
         });
 
